@@ -76,3 +76,26 @@ with open("complete_n5.ngg", 'rb') as f:
         v = unpack(int_size_letter, f.read(int_size))[0]
         g.add_edge(u,v)
 ```
+
+In Python, load a gzip-compressed contact network (Compact Output Format) into NetworkX.
+
+```python
+import gzip
+from struct import unpack
+from networkx import Graph
+g = Graph()
+with gzip.open("complete_n5.ngg.gz") as f:
+    header = unpack('B', f.read(1))[0]
+    int_size = {0b00: 1, 0b01: 2, 0b10: 4, 0b11: 8}[header & 0b00000011]
+    int_size_letter = {1: 'B', 2: 'H', 4: 'I', 8: 'L'}[int_size]
+    n = unpack(int_size_letter, f.read(int_size))[0]
+    for i in range(n):
+        g.add_node(i)
+    while True:
+        chunk = f.read(int_size)
+        if len(chunk) == 0:
+            break # reached end of file
+        u = unpack(int_size_letter, chunk)[0]
+        v = unpack(int_size_letter, f.read(int_size))[0]
+        g.add_edge(u,v)
+```
