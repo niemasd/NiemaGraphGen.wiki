@@ -10,7 +10,7 @@ ngg_complete 5 > complete_n5.tsv
 Run a NiemaGraphGen (FAVITES Output Format) executable, and gzip-compress and save the output file.
 
 ```bash
-ngg_complete 5 | gzip > complete_n5.tsv
+ngg_complete 5 | gzip > complete_n5.tsv.gz
 ```
 
 Run a NiemaGraphGen (Compact Output Format) executable, and save the output file.
@@ -22,5 +22,5 @@ ngg_complete 5 > complete_n5.ngg
 Run a NiemaGraphGen (Compact Output Format) executable, and gzip-compress and save the output file.
 
 ```bash
-ngg_complete 5 | gzip > complete_n5.ngg
+ngg_complete 5 | gzip > complete_n5.ngg.gz
 ```
