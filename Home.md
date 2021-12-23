@@ -38,3 +38,19 @@ with open("complete_n5.tsv") as f:
             u, v = line.split('\t')[1:3]
             g.add_edge(int(u), int(v))
 ```
+
+In Python, load a gzip-compressed contact network (FAVITES Output Format) into NetworkX.
+
+```python
+import gzip
+from io import BufferedReader, TextIOWrapper
+from networkx import Graph
+g = Graph()
+with TextIOWrapper(BufferedReader(gzip.open("complete_n5.tsv"))) as f:
+    for line in f:
+        if line.startswith("NODE"):
+            g.add_node(int(line.split('\t')[1]))
+        else:
+            u, v = line.split('\t')[1:3]
+            g.add_edge(int(u), int(v))
+```
