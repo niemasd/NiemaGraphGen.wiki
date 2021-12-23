@@ -46,7 +46,7 @@ import gzip
 from io import BufferedReader, TextIOWrapper
 from networkx import Graph
 g = Graph()
-with TextIOWrapper(BufferedReader(gzip.open("complete_n5.tsv"))) as f:
+with TextIOWrapper(BufferedReader(gzip.open("complete_n5.tsv.gz"))) as f:
     for line in f:
         if line.startswith("NODE"):
             g.add_node(int(line.split('\t')[1]))
