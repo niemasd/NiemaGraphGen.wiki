@@ -33,8 +33,8 @@ g = Graph()
 with open("complete_n5.tsv") as f:
     for line in f:
         if line.startswith("NODE"):
-            g.add_node(line.split('\t')[1].strip())
+            g.add_node(int(line.split('\t')[1]))
         else:
             u, v = line.split('\t')[1:3]
-            g.add_edge(u.strip(), v.strip())
+            g.add_edge(int(u), int(v))
 ```
